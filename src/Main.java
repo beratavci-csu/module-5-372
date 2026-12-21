@@ -1,15 +1,38 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+
+public class Main {
+
+    public static int myRecursion(int[] numbers, int count){
+        if(count == numbers.length){ // base case
+            return 1;
         }
+            return  numbers[count] * myRecursion(numbers, count + 1); // recursion step
+
+    }
+
+
+    public static void main(String[] args) {
+        int [] fiveNumbers = new int[5];
+
+        Scanner scnr = new Scanner(System.in);
+        System.out.println("Please enter five numbers: ");
+
+        //get five numbers
+        for(int i = 0; i < fiveNumbers.length; i++){
+            System.out.println("Enter number " + (i + 1) + ": ");
+            fiveNumbers[i] = scnr.nextInt();
+        }
+
+        // product of 5 numbers
+        System.out.println("Product of all five numbers: " + myRecursion(fiveNumbers, 0));
+
+        scnr.close();
     }
 }
+
+
+/*
+Using recursion, create a program that allows a user to enter five numbers. The program will then provide the product of all five numbers using recursive methods.
+
+ */
